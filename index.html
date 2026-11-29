@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Youngone Groupware — Security Awareness Exercise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand" aria-label="Youngone">
+      <img src="assets/login_logo.png" alt="YOUNGONE" class="logo">
+      <span class="since">Since 1974</span>
+    </header>
+
+    <section class="login-panel" aria-label="Training login simulation">
+      <div class="banner" role="img" aria-label="Youngone groupware banner"></div>
+      <div class="form-area">
+        <form id="training-form" autocomplete="off">
+          <div class="fields">
+            <input id="training-user" type="text" placeholder="ID" aria-label="User ID" autocomplete="off">
+            <input id="training-password" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
+          </div>
+          <button class="login-button" type="submit" aria-label="Login">
+            <img src="assets/btn_login.png" alt="LOGIN">
+          </button>
+          <div class="settings">
+            <label class="save-id"><input type="checkbox" id="save-id"><span class="checkmark"></span>Save ID</label>
+            <a class="password-reset" href="#" id="reset-link"><span></span>Password reset</a>
+            <select aria-label="Language" id="language">
+              <option>ENG</option>
+              <option>KOR</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>This groupware is the intellectual property of Youngone Holdings Co., Ltd. and its affiliates, and is only authorized to the registered users. The information in this groupware is confidential and<br class="desktop-break"> legally protected. Any unauthorized use, reproduction, or distribution of the content is strictly prohibited.</p>
+      <p>If you find an error while using the groupware or have any questions, please send an email to <span class="support">gwhelp@youngone.com</span>.</p>
+      <p class="copyright">Copyright © 2023 – 2026 YOUNGONE CORPORATION All rights reserved.</p>
+    </footer>
+  </main>
+
+  <dialog id="awareness-dialog">
+    <h2>Security Awareness Exercise</h2>
+    <p>This was an authorized cybersecurity awareness simulation.</p>
+    <p>Never enter your real company password after following an unexpected email link. Check the sender, inspect the destination URL, and report suspicious messages to IT/Security.</p>
+    <button id="close-dialog" type="button">Close</button>
+  </dialog>
+  <script>
+    // Training-only interaction. No form data is read, transmitted, or stored.
+    const form = document.getElementById('training-form');
+    const dialog = document.getElementById('awareness-dialog');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('training-user').value = '';
+      document.getElementById('training-password').value = '';
+      dialog.showModal();
+    });
+    document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+    document.getElementById('reset-link').addEventListener('click', event => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+    document.getElementById('language').addEventListener('change', event => {
+      if (event.target.value === 'KOR') {
+        document.querySelector('.save-id').lastChild.textContent = ' 아이디 저장';
+        document.querySelector('.password-reset').lastChild.textContent = ' 비밀번호 재설정';
+      } else {
+        document.querySelector('.save-id').lastChild.textContent = 'Save ID';
+        document.querySelector('.password-reset').lastChild.textContent = 'Password reset';
+      }
+    });
+  </script>
+</body>
+</html>
